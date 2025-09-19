@@ -1,0 +1,18 @@
+import { createClient } from "redis";
+async function main() {
+    const redis = createClient({
+        url: "redis://localhost:6379",
+    });
+    redis.on("error", (err) => console.log("Redis Client Error", err));
+    await redis.connect();
+    console.log("Connection to server successfully");
+    redis.lPush("tutorial-list", "Redis tutorial");
+    redis.lPush("tutorial-list", "Mongodb");
+    redis.lPush("tutorial-list", "Mysql");
+    const list = redis.lRange("tutorial-list", 0, 2);
+    const value = await redis.get("tutorial-name");
+    console.log("Stored string in redis::", list);
+    await redis.disconnect();
+}
+main();
+//# sourceMappingURL=data:application/json;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiaW5kZXguanMiLCJzb3VyY2VSb290IjoiIiwic291cmNlcyI6WyIuLi9zcmMvaW5kZXgudHMiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IkFBQUEsT0FBTyxFQUFFLFlBQVksRUFBRSxNQUFNLE9BQU8sQ0FBQztBQUVyQyxLQUFLLFVBQVUsSUFBSTtJQUNqQixNQUFNLEtBQUssR0FBRyxZQUFZLENBQUM7UUFDekIsR0FBRyxFQUFFLHdCQUF3QjtLQUM5QixDQUFDLENBQUM7SUFFSCxLQUFLLENBQUMsRUFBRSxDQUFDLE9BQU8sRUFBRSxDQUFDLEdBQUcsRUFBRSxFQUFFLENBQUMsT0FBTyxDQUFDLEdBQUcsQ0FBQyxvQkFBb0IsRUFBRSxHQUFHLENBQUMsQ0FBQyxDQUFDO0lBRW5FLE1BQU0sS0FBSyxDQUFDLE9BQU8sRUFBRSxDQUFDO0lBQ3RCLE9BQU8sQ0FBQyxHQUFHLENBQUMsbUNBQW1DLENBQUMsQ0FBQztJQUVqRCxLQUFLLENBQUMsS0FBSyxDQUFDLGVBQWUsRUFBRSxnQkFBZ0IsQ0FBQyxDQUFDO0lBQy9DLEtBQUssQ0FBQyxLQUFLLENBQUMsZUFBZSxFQUFFLFNBQVMsQ0FBQyxDQUFDO0lBQ3hDLEtBQUssQ0FBQyxLQUFLLENBQUMsZUFBZSxFQUFFLE9BQU8sQ0FBQyxDQUFDO0lBRXRDLE1BQU0sSUFBSSxHQUFHLEtBQUssQ0FBQyxNQUFNLENBQUMsZUFBZSxFQUFFLENBQUMsRUFBQyxDQUFDLENBQUMsQ0FBQztJQUVoRCxNQUFNLEtBQUssR0FBRyxNQUFNLEtBQUssQ0FBQyxHQUFHLENBQUMsZUFBZSxDQUFDLENBQUM7SUFDL0MsT0FBTyxDQUFDLEdBQUcsQ0FBQywwQkFBMEIsRUFBRSxJQUFJLENBQUMsQ0FBQztJQUU5QyxNQUFNLEtBQUssQ0FBQyxVQUFVLEVBQUUsQ0FBQztBQUMzQixDQUFDO0FBRUQsSUFBSSxFQUFFLENBQUMifQ==
